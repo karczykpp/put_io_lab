@@ -1,6 +1,6 @@
 # put\_io\_lab
 
-28.10.2025
+20.10.2025
 
 Jakub Karcz
 
