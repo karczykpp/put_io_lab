@@ -5,7 +5,7 @@ public class Main {
   int z = 10;
   //int b = 200;
   //int e = 20;
-
+  int f = 20;
   public static void main(String[] args) {
     Main myObj = new Main();
     System.out.println(myObj.e);
