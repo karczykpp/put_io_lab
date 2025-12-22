@@ -7,12 +7,12 @@ import put.io.students.fancylibrary.service.FancyService;
 
 public class ExpenseManager {
 
-	private ExpenseRepository expenseRepository;
+	private IExpenseRepository expenseRepository;
 	private FancyService fancyService;
 
-	public ExpenseManager() {
-		this.expenseRepository = new ExpenseRepository();
-		this.fancyService = new FancyService();
+	public ExpenseManager(IExpenseRepository expenseRepository, FancyService fancyService) {
+		this.expenseRepository = expenseRepository;
+		this.fancyService = fancyService;
 	}
 
 	public long calculateTotal() {

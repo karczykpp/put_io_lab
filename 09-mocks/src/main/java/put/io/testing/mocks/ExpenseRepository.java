@@ -12,10 +12,14 @@ public class ExpenseRepository implements IExpenseRepository {
 	private List<Expense> expenses;
 	private IFancyDatabase fancyDatabase;
 
-	public ExpenseRepository() {
-		this.fancyDatabase = new FancyDatabase();
-		expenses = new ArrayList<Expense>();
-	}
+    public ExpenseRepository(IFancyDatabase fancyDatabase) {
+        this.fancyDatabase = fancyDatabase;
+        this.expenses = new ArrayList<Expense>();
+    }
+
+    public void setFancyDatabase(IFancyDatabase fancyDatabase) {
+        this.fancyDatabase = fancyDatabase;
+    }
 
 	@Override
 	public List<Expense> getExpenses() {
@@ -50,6 +54,7 @@ public class ExpenseRepository implements IExpenseRepository {
 		fancyDatabase.connect();
 
 		expenses = new ArrayList<Expense>(fancyDatabase.<Expense>queryAll());
+        fancyDatabase.close();
 	}
 
 	@Override
@@ -59,8 +64,6 @@ public class ExpenseRepository implements IExpenseRepository {
 		int i = 1;
 		for (Expense expense : expenses) {
 			fancyDatabase.persist(expense);
-			if (i++ % 2 == 0)
-				fancyDatabase.persist(expense);
 		}
 
 		fancyDatabase.close();
